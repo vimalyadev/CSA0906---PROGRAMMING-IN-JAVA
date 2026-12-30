@@ -1,0 +1,22 @@
+﻿=== TASK 5: Static Members & Shared Counter Demo ===
+Before registrations -> count=0, nextToken=1001
+Registered: PatientRecord[id=P101, name=Ananya Rao, token=1001] | Total static count=1
+Registered: PatientRecord[id=P102, name=Raghavan Iyer, token=1002] | Total static count=2
+Registered: PatientRecord[id=P103, name=Karthik Nair, token=1003] | Total static count=3
+Registered: PatientRecord[id=P104, name=Lakshmi Devi, token=1004] | Total static count=4
+
+=== Multi-Branch Limitation vs Instance-Scoped Branch Counters ===
+Main Branch issued : BR-MAIN-1001 (P201)
+North Branch issued: BR-NORTH-1001 (P301)
+Main Branch issued : BR-MAIN-1002 (P202)
+Independent branch counts -> MAIN=2, NORTH=1
+
+=== Object Lifetime & GC Eligibility Demo ===
+Live refs: PatientRecord[id=P-NULL, name=Nullified Object, token=1005], PatientRecord[id=P-REASSIGN, name=Old Reassigned Object, token=1006]
+Inside method created: PatientRecord[id=P-TEMP, name=Transient WalkIn, token=1008] -> local ref will die on return.
+Requesting GC hint (System.gc()) for unreachable objects...
+  [GC-FINALIZE] Reclaiming temporary PatientRecord: P-REASSIGN (Token #1006)
+  [GC-FINALIZE] Reclaiming temporary PatientRecord: P-NULL (Token #1005)
+  [GC-FINALIZE] Reclaiming temporary PatientRecord: P-TEMP (Token #1008)
+Active registry retained size (still reachable): 4
+Final static registeredPatientCount: 8
