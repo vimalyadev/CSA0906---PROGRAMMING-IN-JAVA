@@ -1,0 +1,11 @@
+﻿=== TASK 1: Health-Centre Domain Analysis Verification ===
+[REGISTERED] Token #1001 | P101   | Ananya Rao         | Age: 29 | APPOINTMENT | Priority:3 | Doctor:D01 | Slot:09:00
+[REGISTERED] Token #1002 | P102   | Raghavan Iyer      | Age: 68 | WALK_IN     | Priority:2 | Doctor:D01 | Slot:WALKIN
+[REGISTERED] Token #1003 | P103   | Karthik Nair       | Age: 41 | EMERGENCY   | Priority:1 | Doctor:D02 | Slot:IMMEDIATE
+[CONFLICT] Slot D01@09:00 already booked; cannot confirm for P104 (Meera Krishnan).
+[REGISTERED] Token #1004 | P105   | Suresh Menon       | Age: 52 | WALK_IN     | Priority:4 | Doctor:D02 | Slot:WALKIN
+[REGISTERED] Token #1005 | P106   | Lakshmi Devi       | Age: 63 | APPOINTMENT | Priority:2 | Doctor:D02 | Slot:09:30
+
+--- Summary of Validated Domain Registrations ---
+Total accepted registrations: 5
+Unique tokens issued: 1001 to 1005
