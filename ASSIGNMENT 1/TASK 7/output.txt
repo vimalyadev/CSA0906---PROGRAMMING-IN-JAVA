@@ -1,0 +1,15 @@
+﻿=== TASK 7: Runtime Polymorphism via Parent-Type Array (Patient[]) ===
+WalkInPatient[id=P101, name=Suresh Menon, age=45, priority=4, fee=300.00]
+WalkInPatient[id=P102, name=Raghavan Iyer, age=68, priority=2, fee=255.00]
+AppointmentPatient[id=P103, name=Ananya Rao, age=29, priority=3, fee=380.00]
+AppointmentPatient[id=P104, name=Lakshmi Devi, age=64, priority=2, fee=320.00]
+EmergencyPatient[id=P105, name=Karthik Nair, age=41, priority=1, fee=750.00]
+
+=== Compile-Time Overloading Demonstration ===
+calculateFee()             = 300.00
+calculateFee(0.10)         = 270.00 (10% extra promo)
+calculateFee(0.10, 150.00) = 420.00 (10% promo + 150 lab)
+
+=== equals() & hashCode() Contract Verification ===
+Set contains duplicate ID P103? true
+Adding duplicate P103 succeeded? false (Set size=5)

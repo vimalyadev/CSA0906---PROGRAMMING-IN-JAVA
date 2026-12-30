@@ -1,0 +1,6 @@
+# Format: Type,ID,Name,Age,BaseFee[,Surcharge]
+WALK_IN,P101,Suresh Menon,45,300.00
+WALK_IN,P102,Raghavan Iyer,68,300.00
+APPOINTMENT,P103,Ananya Rao,29,400.00
+APPOINTMENT,P104,Lakshmi Devi,64,400.00
+EMERGENCY,P105,Karthik Nair,41,500.00,250.00
