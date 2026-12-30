@@ -1,0 +1,7 @@
+# Format: PatientID,Name,Age,Category,DoctorID,SlotTime
+P101,Ananya Rao,29,APPOINTMENT,D01,09:00
+P102,Raghavan Iyer,68,APPOINTMENT,D02,09:30
+,Blank ID,25,WALK_IN,D01,10:00
+P103,Invalid Age,155,WALK_IN,D01,10:15
+P104,Meera Krishnan,34,APPOINTMENT,D01,09:00
+P105,Karthik Nair,45,APPOINTMENT,D01,09:30

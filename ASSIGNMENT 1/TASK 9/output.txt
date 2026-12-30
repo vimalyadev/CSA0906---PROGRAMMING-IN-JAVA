@@ -1,0 +1,9 @@
+﻿=== TASK 9: Encapsulation, Packages & Validation Verification ===
+[BLOCKED NEGATIVE FEE] Consultation fee cannot be negative: -250.0
+[ACCEPTED] Patient[id=P101, name=Ananya Rao, age=29, category=APPOINTMENT] -> Appointment[id=APT-1, patient=P101, doctor=D01, slot=09:00, status=BOOKED] -> Bill[id=BILL-1, patient=P101, gross=400.00, discount=0.00, net=400.00, status=PAID]
+[ACCEPTED] Patient[id=P102, name=Raghavan Iyer, age=68, category=APPOINTMENT] -> Appointment[id=APT-2, patient=P102, doctor=D02, slot=09:30, status=BOOKED] -> Bill[id=BILL-2, patient=P102, gross=700.00, discount=140.00, net=560.00, status=PAID]
+[REJECTED] Row ',Blank ID,25,WALK_IN,D01,10:00' -> Patient ID cannot be blank.
+[REJECTED] Row 'P103,Invalid Age,155,WALK_IN,D01,10:15' -> Invalid age (155). Must be between 1 and 130.
+[REJECTED] Row 'P104,Meera Krishnan,34,APPOINTMENT,D01,09:00' -> Conflicting appointment: Doctor D01 is already booked at 09:00
+[ACCEPTED] Patient[id=P105, name=Karthik Nair, age=45, category=APPOINTMENT] -> Appointment[id=APT-3, patient=P105, doctor=D01, slot=09:30, status=BOOKED] -> Bill[id=BILL-3, patient=P105, gross=400.00, discount=0.00, net=400.00, status=PAID]
+[BLOCKED INVALID SETTER] Invalid age (-5). Must be between 1 and 130.
