@@ -1,0 +1,16 @@
+﻿=== TASK 6: Inheritance Hierarchy & Constructor Execution Order ===
+
+Creating WALK_IN for P101:
+  [CTOR-1: Patient] Initializing shared fields for P101
+  [CTOR-2: WalkInPatient] Setting arrivalWindow=MORNING
+  -> Result: WALK_IN(MORNING)[id=P101, name=Suresh Menon, age=45, token=1001, priority=4, fee=300.00]
+
+Creating APPOINTMENT for P102:
+  [CTOR-1: Patient] Initializing shared fields for P102
+  [CTOR-2: AppointmentPatient] Setting appointmentId=APT-12, slot=09:30
+  -> Result: APPOINTMENT(APT-12@09:30)[id=P102, name=Lakshmi Devi, age=64, token=1002, priority=2, fee=400.00]
+
+Creating EMERGENCY for P103:
+  [CTOR-1: Patient] Initializing shared fields for P103
+  [CTOR-2: EmergencyPatient] Setting severity=5, surcharge=250.0
+  -> Result: EMERGENCY(Sev-5)[id=P103, name=Karthik Nair, age=41, token=1003, priority=1, fee=750.00]

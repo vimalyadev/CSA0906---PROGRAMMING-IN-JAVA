@@ -1,0 +1,7 @@
+# Format:
+# WALK_IN,ID,Name,Age,BaseFee,ArrivalWindow
+# APPOINTMENT,ID,Name,Age,BaseFee,AppointmentId,SlotTime
+# EMERGENCY,ID,Name,Age,BaseFee,SeverityCode,Surcharge
+WALK_IN,P101,Suresh Menon,45,300.00,MORNING
+APPOINTMENT,P102,Lakshmi Devi,64,400.00,APT-12,09:30
+EMERGENCY,P103,Karthik Nair,41,500.00,5,250.00
