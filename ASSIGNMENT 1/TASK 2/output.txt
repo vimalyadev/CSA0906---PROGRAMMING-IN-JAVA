@@ -1,0 +1,22 @@
+﻿=== TASK 2: Jagged Arrays for Doctor Slots & Waiting Lists ===
+D01 (4 slots): 09:00[BOOKED] 09:15[FREE] 09:30[FREE] 09:45[BOOKED] 
+D02 (3 slots): 10:00[FREE] 10:30[BOOKED] 11:00[FREE] 
+D03 (5 slots): 14:00[FREE] 14:15[FREE] 14:30[FREE] 14:45[FREE] 15:00[FREE] 
+Waiting Lists (Jagged): [[T1003(P103)], [T1002(P102), T1006(P106)], [T1001(P101)], [T1005(P105)]]
+
+=== Input Parsing & Type Validation (from input.txt) ===
+[VALID] ID=P101 | Age=29 | Time=2026-12-23T09:00 | Token=1001 | Fee=500.10 | Status=PAID
+[VALID] ID=P102 | Age=68 | Time=2026-12-23T09:15 | Token=1002 | Fee=250.20 | Status=SUBSIDISED
+[VALID] ID=P103 | Age=41 | Time=2026-12-23T09:30 | Token=1003 | Fee=800.30 | Status=PENDING
+[REJECTED] Row 'P104,150,2026-12-23T09:45:00,1004,300.00,PAID' -> Age out of valid range (0..130): 150
+[REJECTED] Row 'P105,35,2026-12-23T10:00:00,-5,300.00,PENDING' -> Token must be positive: -5
+[REJECTED] Row 'P106,45,2026-12-23T10:15:00,1005,-100.00,PAID' -> Fee cannot be negative: -100.00
+
+=== Precision & Overflow Risk Demonstration ===
+double (0.10 + 0.20)         = 0.30000000000000004
+BigDecimal (0.10 + 0.20)     = 0.30
+double (500.10 + 250.20)     = 750.3
+BigDecimal (500.10 + 250.20) = 750.30
+Parsed total (double)        = 1550.6
+Parsed total (BigDecimal)    = 1550.60
+byte token overflow (127 + 1) = -128 (int avoids this up to 2,147,483,647)
