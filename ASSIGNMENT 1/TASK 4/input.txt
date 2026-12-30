@@ -1,0 +1,7 @@
+# Format: PatientID,Name,Age,Category(optional),SlotTime,Discount
+P101,Ananya Rao,29,,2026-12-23T09:00,0.0
+P102,Raghavan Iyer,68,APPOINTMENT,2026-12-23T09:15,80.0
+,Blank ID Patient,30,WALK_IN,2026-12-23T09:30,0.0
+P103,Invalid Age,0,WALK_IN,2026-12-23T09:45,0.0
+P104,Excess Discount,40,APPOINTMENT,2026-12-23T10:00,500.0
+P105,Invalid Slot,35,APPOINTMENT,,0.0

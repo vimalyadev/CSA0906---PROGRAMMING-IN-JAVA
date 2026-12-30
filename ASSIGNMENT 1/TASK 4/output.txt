@@ -1,0 +1,12 @@
+﻿=== TASK 4: Object Creation & Invalid-State Prevention ===
+Created Doctor[id=D01, name=Dr. Kavitha, spec=General Medicine, fee=400.00]
+[CREATED] Patient[id=P101, name=Ananya Rao, age=29, category=WALK_IN, phone=N/A]
+          Appointment[id=APT-1, patient=P101, doctor=D01, slot=2026-12-23T09:00]
+          Bill[id=B-1, patient=P101, base=400.00, discount=0.00, net=400.00, status=PAID]
+[CREATED] Patient[id=P102, name=Raghavan Iyer, age=68, category=APPOINTMENT, phone=9876543210]
+          Appointment[id=APT-2, patient=P102, doctor=D01, slot=2026-12-23T09:15]
+          Bill[id=B-2, patient=P102, base=400.00, discount=80.00, net=320.00, status=PAID]
+[PREVENTED INVALID STATE] Row ',Blank ID Patient,30,WALK_IN,2026-12-23T09:30,0.0' -> ID cannot be blank
+[PREVENTED INVALID STATE] Row 'P103,Invalid Age,0,WALK_IN,2026-12-23T09:45,0.0' -> Invalid age: 0
+[PREVENTED INVALID STATE] Row 'P104,Excess Discount,40,APPOINTMENT,2026-12-23T10:00,500.0' -> Invalid discount 500.0 for base fee 400.0
+[PREVENTED INVALID STATE] Row 'P105,Invalid Slot,35,APPOINTMENT,,0.0' -> Slot time cannot be blank
