@@ -1,0 +1,16 @@
+﻿=== TASK 3: Slot Allocation Requests (from input.txt) ===
+  [SLOT] Allocated Doctor #0 slot 09:15 (index 1)
+  [SLOT] Allocated Doctor #0 slot 09:30 (index 2)
+  [SLOT] All remaining slots full for Doctor #1. Action: Offer Walk-In Waitlist or Alternate Doctor.
+  [SLOT] No slots configured for doctor #2; redirect to waitlist.
+  [SLOT] Error: Invalid doctor index 9
+  [SLOT] Preferred index 5 past shift end; redirect to waitlist.
+
+=== TASK 3: Priority Queue Dispatch Sequence ===
+Initial tier counts: [1, 2, 1, 1]
+  [DISPATCH] EMERGENCY priority: P204(age=45,EMERGENCY)
+  [DISPATCH] SENIOR CITIZEN priority: P203(age=72,WALK_IN)
+  [DISPATCH] SENIOR CITIZEN priority: P205(age=64,APPOINTMENT)
+  [DISPATCH] APPOINTMENT priority: P202(age=28,APPOINTMENT)
+  [DISPATCH] WALK-IN priority: P201(age=31,WALK_IN)
+  [DISPATCH] All waiting queues are empty.
