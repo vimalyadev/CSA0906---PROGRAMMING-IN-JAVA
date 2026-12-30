@@ -1,0 +1,15 @@
+﻿=== TASK 8: QueueEligible Dispatch Order ===
+  Priority 1 | Token #1003 -> [EMERGENCY] Karthik Nair (P103, age 41)
+  Priority 2 | Token #1002 -> [APPOINTMENT@09:15] Raghavan Iyer (P102, age 68)
+  Priority 3 | Token #1001 -> [APPOINTMENT@09:00] Ananya Rao (P101, age 29)
+
+=== Payable Receipts (using default formatReceiptLine) ===
+  Patient P101 (APPOINTMENT@09:00) -> Net Payable: INR 380.00
+  Patient P102 (APPOINTMENT@09:15) -> Net Payable: INR 320.00
+  Emergency P103 (incl. triage) -> Net Payable: INR 750.00
+  LabOrder LAB-501 -> Net Payable: INR 650.00
+
+=== Notifiable Alerts (using default sendTokenAlert & custom alert) ===
+  [SMS -> 9876500001] Token #1001 is now ready at consultation desk.
+  [SMS -> 9876500002] Token #1002 is now ready at consultation desk.
+  [LAB-ALERT -> 9876500001] Diagnostic report billing confirmed.
