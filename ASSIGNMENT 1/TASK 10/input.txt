@@ -1,0 +1,8 @@
+# Format: PatientID,Name,Age,Category,SubsidyEligible,DoctorID,PreferredSlot,MeetingLink(for TELE_CONSULTATION)
+P101,Ananya Rao,29,APPOINTMENT,false,D01,09:00,
+P102,Raghavan Iyer,68,WALK_IN,true,D01,,
+P103,Karthik Nair,41,EMERGENCY,false,D02,,
+P104,Meera Krishnan,34,TELE_CONSULTATION,false,D01,09:15,https://meet.simatsclinic.org/room-p104
+P105,Lakshmi Devi,64,TELE_CONSULTATION,true,D02,10:00,https://meet.simatsclinic.org/room-p105
+P106,Conflict Case,30,APPOINTMENT,false,D01,09:00,
+P107,Suresh Menon,48,WALK_IN,false,D02,,

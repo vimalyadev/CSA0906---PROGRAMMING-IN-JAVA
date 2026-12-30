@@ -1,0 +1,35 @@
+﻿=== TASK 10 PART A: Integrated Daily Workflow (from input.txt) ===
+  [ENQUEUED] Token #1001 | Patient[id=P101, name=Ananya Rao, age=29, cat=APPOINTMENT, subsidy=false, prio=3] | Doctor=D01 | Appointment[id=APT-1, patient=P101, doctor=D01, slot=09:00, mode=IN_PERSON]
+  [ENQUEUED] Token #1002 | Patient[id=P102, name=Raghavan Iyer, age=68, cat=WALK_IN, subsidy=true, prio=2] | Doctor=D01 | QUEUE_ONLY
+  [ENQUEUED] Token #1003 | Patient[id=P103, name=Karthik Nair, age=41, cat=EMERGENCY, subsidy=false, prio=1] | Doctor=D02 | QUEUE_ONLY
+  [ENQUEUED] Token #1004 | Patient[id=P104, name=Meera Krishnan, age=34, cat=TELE_CONSULTATION, subsidy=false, prio=3] | Doctor=D01 | TeleConsultation[id=TELE-2, patient=P104, doctor=D01, slot=09:15, link=https://meet.simatsclinic.org/room-p104]
+  [ENQUEUED] Token #1005 | Patient[id=P105, name=Lakshmi Devi, age=64, cat=TELE_CONSULTATION, subsidy=true, prio=2] | Doctor=D02 | TeleConsultation[id=TELE-3, patient=P105, doctor=D02, slot=10:00, link=https://meet.simatsclinic.org/room-p105]
+  [REJECTED] P106 -> Slot conflict or full schedule for Doctor D01 at 09:00
+  [ENQUEUED] Token #1006 | Patient[id=P107, name=Suresh Menon, age=48, cat=WALK_IN, subsidy=false, prio=4] | Doctor=D02 | QUEUE_ONLY
+
+=== TASK 10 PART B: Priority Queue Dispatch & Billing ===
+  [SERVED] Token #1003 (prio=1) Karthik Nair       -> Bill[id=BILL-1, patient=P103, gross=800.00, net=1050.00, policy=STANDARD_POLICY, status=PAID]
+  [SERVED] Token #1002 (prio=2) Raghavan Iyer      -> Bill[id=BILL-2, patient=P102, gross=400.00, net=200.00, policy=SUBSIDISED_POLICY(50%), status=PAID]
+  [SERVED] Token #1005 (prio=2) Lakshmi Devi       -> Bill[id=BILL-3, patient=P105, gross=800.00, net=360.00, policy=SUBSIDISED_POLICY(50%), status=PAID]
+  [SERVED] Token #1001 (prio=3) Ananya Rao         -> Bill[id=BILL-4, patient=P101, gross=400.00, net=400.00, policy=STANDARD_POLICY, status=PAID]
+  [SERVED] Token #1004 (prio=3) Meera Krishnan     -> Bill[id=BILL-5, patient=P104, gross=400.00, net=360.00, policy=STANDARD_POLICY, status=PAID]
+  [SERVED] Token #1006 (prio=4) Suresh Menon       -> Bill[id=BILL-6, patient=P107, gross=800.00, net=800.00, policy=STANDARD_POLICY, status=PAID]
+Dispatch Sequence : [P103, P102, P105, P101, P104, P107]
+End-of-Day Report : DailySummary[registered=6, appointments=3, teleConsults=2, emergencies=1, subsidised=2, billsIssued=6, totalRevenue=3170.00]
+
+=== TASK 10 PART C: Automated Test Suite (Normal, Boundary, Invalid & Extension) ===
++--------+----------------------------------------+------------------------------+------------------------------+------+
+| TC-ID  | Test Scenario                          | Expected                     | Actual                       | Stat |
++--------+----------------------------------------+------------------------------+------------------------------+------+
+| TC01   | Normal in-person appointment fee       | 500.00                       | 500.00                       | PASS |
+| TC02   | Boundary age=60 senior 20% discount    | prio=2, fee=400.00           | prio=2, fee=400.00           | PASS |
+| TC03   | Boundary max age=130 accepted          | Accepted (prio=2)            | Accepted (prio=2)            | PASS |
+| TC04   | Invalid age=131 rejected               | REJECTED_AGE                 | REJECTED_AGE                 | PASS |
+| TC05   | Invalid blank Patient ID rejected      | REJECTED_BLANK_ID            | REJECTED_BLANK_ID            | PASS |
+| TC06   | Conflicting slot 09:00 rejected        | REJECTED_CONFLICT            | REJECTED_CONFLICT            | PASS |
+| TC07   | Tele-Consult + Standard (10% off)      | 450.00                       | 450.00                       | PASS |
+| TC08   | Walk-In Subsidised (50% off 500)       | 250.00 (SUBSIDISED)          | 250.00 (SUBSIDISED)          | PASS |
+| TC09   | Tele-Consult non-HTTPS URL rejected    | REJECTED_HTTP_LINK           | REJECTED_HTTP_LINK           | PASS |
+| TC10   | Emergency preempts existing queue      | T10 first (prio=1)           | T10 (prio=1)                 | PASS |
++--------+----------------------------------------+------------------------------+------------------------------+------+
+Test Summary: Total=10, Passed=10, Failed=0, Elapsed=64 ms
